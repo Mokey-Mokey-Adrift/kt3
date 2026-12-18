@@ -11,9 +11,15 @@ class Book {
     constructor(title, author) {
         this.title = title;
         // Создайте свойство для автора
+        this.author = author;
     }
-
+    getInfo() {
+        return `Название: ${this.title}, Автор: ${this.author}`;
+    }
     // Добавьте два метода
+    changeTitle(newTitle){
+        this.title= newTitle
+    }
 }
 
 
@@ -24,11 +30,14 @@ class Book {
 // Добавьте метод getFileName(), который возвращает
 // название книги с форматом файла.
 
-class EBook {
+class EBook extends Book {
     constructor(title, author, format) {
-        // Ваш код здесь
+        super(title,author)
+        this.format = format
     }
-
+    getFileName() {
+        return `${this.title}.${this.format}`;
+    }
     // Ваш метод здесь
 }
 
